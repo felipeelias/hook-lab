@@ -40,7 +40,7 @@ defmodule HookLabWeb.Endpoint do
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
   plug Plug.Parsers,
-    parsers: [:urlencoded, :multipart, :json],
+    parsers: [:urlencoded, :multipart, {:json, length: 8_000_000}],
     pass: ["*/*"],
     json_decoder: Phoenix.json_library()
 
